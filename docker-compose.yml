@@ -13,6 +13,28 @@ services:
       - "5435:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coti -d bd-autenticacao"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-autenticacao:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: api-autenticacao:latest
+    container_name: api-autenticacao-api
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: "8082"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/bd-autenticacao"
+
+    ports:
+      - "127.0.0.1:8082:8082"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   pgadmin:
     image: dpage/pgadmin4

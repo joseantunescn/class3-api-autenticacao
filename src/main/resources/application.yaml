@@ -19,6 +19,11 @@ spring:
 server:
   port: 8082
 
+cors:
+  allowed-origins:
+    - http://localhost:3000
+    - http://localhost:4200
+
 jwt:
     secret: 30a4619c-acf8-4121-b5a3-49af7f321ede
     expiration: 3600000 # 1 hora em milissegundos
